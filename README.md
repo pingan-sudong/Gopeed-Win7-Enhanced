@@ -30,7 +30,7 @@ Gopeed 是一款优秀的开源下载器，但官方最新版（v2.x）**不再�
 
 前往 [Releases](../../releases) 页面下载最新版：
 
-- `Gopeed-Win7-GUI-含网盘扩展.zip` — 推荐，桌面 GUI 版（含两个网盘扩展）
+- **[`Gopeed-Win7-x64.exe`](https://github.com/pingan-sudong/Gopeed-Win7-Enhanced/releases/download/v1.0.0/Gopeed-Win7-x64.exe)** — 桌面 GUI 版（含两个网盘扩展），约 45MB
 
 > 由于 GitHub 不便于存放大体积二进制，成品通过 Releases 发布。你也可以按下方步骤从源码自行构建。
 
@@ -40,7 +40,7 @@ Gopeed 是一款优秀的开源下载器，但官方最新版（v2.x）**不再�
 
 ### 1. 运行
 
-1. 解压 `Gopeed-Win7-GUI-含网盘扩展.zip`
+1. 下载 `Gopeed-Win7-x64.exe`（可直接双击运行；如需改名请保持 `.exe` 后缀）
 2. 双击 `Gopeed.exe`（图形界面，无黑框，带托盘图标）
 3. 电脑上需装有 Chrome / Edge / Firefox 任意一个（用于显示应用窗口）
 4. 程序会自动打开窗口；也可手动访问 `http://127.0.0.1:6688`

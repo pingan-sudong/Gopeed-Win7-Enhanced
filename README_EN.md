@@ -30,7 +30,7 @@ This project is based on **v1.5.3 source**, compiled with the last Go version th
 
 Grab the latest build from [Releases](../../releases):
 
-- `Gopeed-Win7-GUI-含网盘扩展.zip` — recommended, desktop GUI build with both netdisk extensions
+- **[`Gopeed-Win7-x64.exe`](https://github.com/pingan-sudong/Gopeed-Win7-Enhanced/releases/download/v1.0.0/Gopeed-Win7-x64.exe)** — desktop GUI build with both netdisk extensions, ~45MB
 
 > GitHub is not ideal for hosting large binaries, so builds are published via Releases. You can also build from source below.
 
@@ -40,7 +40,7 @@ Grab the latest build from [Releases](../../releases):
 
 ### 1. Run
 
-1. Extract `Gopeed-Win7-GUI-含网盘扩展.zip`
+1. Download `Gopeed-Win7-x64.exe` (double-click to run; keep the `.exe` extension if renaming)
 2. Double-click `Gopeed.exe` (GUI, no console, system tray icon)
 3. Install Chrome / Edge / Firefox (needed to render the app window)
 4. The app window opens automatically; or visit `http://127.0.0.1:6688`
