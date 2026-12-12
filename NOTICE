@@ -1,0 +1,30 @@
+Gopeed Win7 Enhanced
+Copyright (C) 2026 community contributors
+
+This project is a community build derived from Gopeed
+(https://github.com/GopeedLab/gopeed), which is licensed under
+the GNU General Public License v3.0 (GPL-3.0).
+
+--------------------------------------------------------------------------------
+Original work:
+  Gopeed - https://github.com/GopeedLab/gopeed
+  Copyright (C) GopeedLab and contributors
+  Licensed under GPL-3.0
+
+Bundled extensions:
+  gopeed-extension-baiduwp
+    https://github.com/monkeyWie/gopeed-extension-baiduwp
+    Licensed under its respective license (see extension manifest.json)
+
+  gopeed-extension-quark
+    https://github.com/muyan556/gopeed-extension-quark
+    MIT License
+
+--------------------------------------------------------------------------------
+This is an UNOFFICIAL third-party build. It is not endorsed by, affiliated with,
+or connected to GopeedLab. The "Gopeed" name is used to indicate compatibility
+with the upstream project.
+
+All modifications (kernel patches, GUI launcher, build scripts) are licensed
+under GPL-3.0, consistent with the upstream project. See LICENSE for the full
+text of the license.

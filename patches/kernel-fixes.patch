@@ -1,0 +1,53 @@
+diff --git a/pkg/download/engine/engine.go b/pkg/download/engine/engine.go
+index 969a5ce..d28547f 100644
+--- a/pkg/download/engine/engine.go
++++ b/pkg/download/engine/engine.go
+@@ -145,6 +145,16 @@ func NewEngine(cfg *Config) *Engine {
+ 		if err := runtime.Set("global", runtime.GlobalObject()); err != nil {
+ 			return
+ 		}
++		// polyfill self/window for third-party libs (superagent/axios etc.)
++		// Some network-based extensions use `self.XMLHttpRequest` or
++		// `window.XMLHttpRequest`. Without these global aliases the script
++		// fails with "Cannot read property 'XMLHttpRequest' of undefined".
++		if err := runtime.Set("self", runtime.GlobalObject()); err != nil {
++			return
++		}
++		if err := runtime.Set("window", runtime.GlobalObject()); err != nil {
++			return
++		}
+ 		// polyfill window.location
+ 		if _, err := runtime.RunString("global.location = new URL('http://localhost');"); err != nil {
+ 			return
+diff --git a/pkg/download/engine/inject/xhr/module.go b/pkg/download/engine/inject/xhr/module.go
+index d91c56a..c416c81 100644
+--- a/pkg/download/engine/inject/xhr/module.go
++++ b/pkg/download/engine/inject/xhr/module.go
+@@ -11,6 +11,7 @@ import (
+ 	"net"
+ 	"net/http"
+ 	"net/url"
++	"strings"
+ 	"time"
+ )
+ 
+@@ -230,7 +231,9 @@ func (xhr *XMLHttpRequest) Send(data goja.Value) {
+ 		xhr.Upload.callOnload()
+ 	}
+ 	for k, v := range resp.Header {
+-		xhr.responseHeaders[k] = v[0]
++		// Normalize header keys to lower case so that case-insensitive lookups
++		// (e.g. superagent calling getResponseHeader("content-type")) work.
++		xhr.responseHeaders[strings.ToLower(k)] = v[0]
+ 	}
+ 	xhr.Status = resp.StatusCode
+ 	xhr.StatusText = resp.Status
+@@ -260,7 +263,7 @@ func (xhr *XMLHttpRequest) Abort() {
+ }
+ 
+ func (xhr *XMLHttpRequest) GetResponseHeader(key string) string {
+-	return xhr.responseHeaders[key]
++	return xhr.responseHeaders[strings.ToLower(key)]
+ }
+ 
+ func (xhr *XMLHttpRequest) GetAllResponseHeaders() string {

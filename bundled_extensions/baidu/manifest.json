@@ -1,0 +1,65 @@
+{
+  "name": "gopeed-extension-baiduwp",
+  "author": "monkeyWie",
+  "title": "百度网盘下载",
+  "description": "支持百度云下载，SVIP可满速下载",
+  "icon": "icon.png",
+  "version": "1.3.7",
+  "homepage": "https://github.com/monkeyWie/gopeed-extension-baiduwp",
+  "repository": {
+    "url": "https://github.com/monkeyWie/gopeed-extension-baiduwp"
+  },
+  "scripts": [
+    {
+      "event": "onResolve",
+      "match": {
+        "urls": [
+          "*://pan.baidu.com/s/*",
+          "*://pan.baidu.com/disk/main/*",
+          "*://pan.baidu.com/wap/home/*"
+        ]
+      },
+      "entry": "dist/index.js"
+    },
+    {
+      "event": "onStart",
+      "match": {
+        "labels": [
+          "monkeyWie@gopeed-extension-baiduwp"
+        ]
+      },
+      "entry": "dist/index.js"
+    },
+    {
+      "event": "onError",
+      "match": {
+        "labels": [
+          "monkeyWie@gopeed-extension-baiduwp"
+        ]
+      },
+      "entry": "dist/index.js"
+    }
+  ],
+  "settings": [
+    {
+      "name": "clientId",
+      "title": "Client ID",
+      "description": "百度开放平台应用的client_id",
+      "type": "string",
+      "value": "NqOMXF6XGhGRIGemsQ9nG0Na"
+    },
+    {
+      "name": "clientSecret",
+      "title": "Client Secret",
+      "description": "百度开放平台应用的client_secret",
+      "type": "string",
+      "value": "SVT6xpMdLcx6v4aCR4wT8BBOTbzFO8LM"
+    },
+    {
+      "name": "refreshToken",
+      "title": "Refresh Token",
+      "description": "通过百度开放平台获取的刷新令牌",
+      "type": "string"
+    }
+  ]
+}

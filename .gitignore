@@ -1,0 +1,24 @@
+# Build outputs
+*.exe
+*.zip
+/dist/
+/build/web/
+
+# Gopeed runtime data
+storage/
+logs/
+*.db
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Go
+vendor/
+
+# Flutter
+.dart_tool/
+.packages
+.pub-cache/
